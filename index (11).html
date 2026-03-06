@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trigger Planner - INTJ Strategic Planner</title>
+    <style>
+        /* ============================================================================ */
+        /* RESET & GLOBAL STYLES - INTJ Dark Yellow Theme                             */
+        /* ============================================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2b2b2b 100%);
+            color: #fdf6e3;
+            line-height: 1.6;
+        }
+
+        /* ============================================================================ */
+        /* HEADER SECTION                                                              */
+        /* ============================================================================ */
+        header {
+            background: linear-gradient(to bottom, #2b2b2b, #1a1a1a);
+            border-bottom: 3px solid #f5c518;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        header h1 {
+            color: #f5c518;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        header .tagline {
+            color: #c9b81a;
+            font-size: 0.95rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        header .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        header .meta-info span {
+            padding: 0.3rem 0.8rem;
+            background: #3c3c3c;
+            border-radius: 4px;
+            border-left: 3px solid #f5c518;
+        }
+
+        /* ============================================================================ */
+        /* MAIN CONTAINER & LAYOUT                                                     */
+        /* ============================================================================ */
+        main {
+            max-width: 1600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            min-height: calc(100vh - 200px);
+        }
+
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================================================ */
+        /* PANELS & CARDS                                                              */
+        /* ============================================================================ */
+        .panel {
+            background: #3c3c3c;
+            border: 1px solid #f5c518;
+            border-radius: 6px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f5c518;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .panel-header h2 {
+            color: #f5c518;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .collapse-btn {
+            background: none;
+            border: none;
+            color: #f5c518;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .collapse-btn.collapsed {
+            transform: rotate(180deg);
+        }
+
+        .panel-content {
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            max-height: 1000px;
+            opacity: 1;
+            overflow: hidden;
+        }
+
+        .panel-content.hidden {
+            max-height: 0;
+            opacity: 0;
+        }
+
+        /* ============================================================================ */
+        /* FORMS & INPUTS                                                              */
+        /* ============================================================================ */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #f5c518;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            background: #2b2b2b;
+            border: 1px solid #f5c518;
+            color: #fdf6e3;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ffc107;
+            box-shadow: 0 0 8px rgba(245, 197, 24, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* ============================================================================ */
+        /* BUTTONS                                                                     */
+        /* ============================================================================ */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #f5c518;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: #ffc107;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(245, 197, 24, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #5a5a5a;
+            color: #fdf6e3;
+        }
+
+        .btn-secondary:hover {
+            background: #6a6a6a;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        /* ============================================================================ */
+        /* COUNTERS & BADGES                                                           */
+        /* ============================================================================ */
+        .counter-badge {
+            display: inline-block;
+            background: #f5c518;
+            color: #1a1a1a;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+
+        .analytics-card {
+            background: #2b2b2b;
+            border-left: 4px solid #f5c518;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .analytics-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(245, 197, 24, 0.2);
+        }
+
+        .analytics-card h3 {
+            color: #f5c518;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .analytics-value {
+            color: #ffc107;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .analytics-description {
+            color: #c9b81a;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+
+        /* ============================================================================ */
+        /* TRIGGER COUNTER DASHBOARD                                                   */
+        /* ============================================================================ */
+        .trigger-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .trigger-item {
+            background: #2b2b2b;
+            border: 1px solid #5a5a5a;
+            border-radius: 4px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .trigger-item:hover {
+            border-color: #f5c518;
+            transform: translateY(-2px);
+        }
+
+        .trigger-label {
+            color: #c9b81a;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .trigger-count {
+            color: #f5c518;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        /* ============================================================================ */
+        /* LOG CONSOLE                                                                 */
+        /* ============================================================================ */
+        .console {
+            background: #1a1a1a;
+            border: 1px solid #f5c518;
+            border-radius: 4px;
+            padding: 1rem;
+            height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        .log-entry {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #3c3c3c;
+            line-height: 1.4;
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .log-timestamp {
+            color: #f5c518;
+            font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .log-trigger {
+            color: #ffc107;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            background: rgba(245, 197, 24, 0.1);
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .log-message {
+            color: #fdf6e3;
+            flex-grow: 1;
+            word-break: break-word;
+        }
+
+        /* ============================================================================ */
+        /* PRIORITY TASKS                                                              */
+        /* ============================================================================ */
+        .task-item {
+            background: #2b2b2b;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid #f5c518;
+            transition: all 0.3s ease;
+        }
+
+        .task-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(245, 197, 24, 0.2);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .task-title {
+            color: #fdf6e3;
+            font-weight: 600;
+        }
+
+        .task-priority {
+            padding: 0.2rem 0.6rem;
+            background: #f5c518;
+            color: #1a1a1a;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .task-description {
+            color: #c9b81a;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* ============================================================================ */
+        /* STRATEGY PANEL                                                              */
+        /* ============================================================================ */
+        .strategy-suggestion {
+            background: linear-gradient(135deg, #2b2b2b, #3c3c3c);
+            border: 1px solid #f5c518;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .strategy-suggestion:hover {
+            box-shadow: 0 4px 12px rgba(245, 197, 24, 0.2);
+        }
+
+        .strategy-icon {
+            color: #f5c518;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .strategy-text {
+            color: #fdf6e3;
+            line-height: 1.5;
+        }
+
+        /* ============================================================================ */
+        /* FOOTER                                                                      */
+        /* ============================================================================ */
+        footer {
+            background: #1a1a1a;
+            border-top: 3px solid #f5c518;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+            color: #c9b81a;
+            font-size: 0.9rem;
+        }
+
+        footer .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: #f5c518;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #ffc107;
+        }
+
+        /* ============================================================================ */
+        /* RESPONSIVE DESIGN                                                           */
+        /* ============================================================================ */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            header .meta-info {
+                gap: 1rem;
+                flex-direction: column;
+            }
+
+            main {
+                gap: 1rem;
+                margin: 1rem auto;
+            }
+
+            .panel {
+                padding: 1rem;
+            }
+
+            .trigger-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+
+            .console {
+                height: 300px;
+            }
+
+            footer .footer-info {
+                gap: 1rem;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.2rem;
+            }
+
+            main {
+                grid-template-columns: 1fr;
+                margin: 0.5rem auto;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .trigger-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ============================================================================ */
+        /* ANIMATIONS & TRANSITIONS                                                    */
+        /* ============================================================================ */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.3s ease;
+        }
+
+        .pulse {
+            animation: pulse 1.5s ease-in-out;
+        }
+
+        /* ============================================================================ */
+        /* ACCESSIBILITY & UTILITIES                                                   */
+        /* ============================================================================ */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        .focus-visible:focus {
+            outline: 2px solid #f5c518;
+            outline-offset: 2px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+        }
+
+        .empty-state-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================================================== -->
+    <!-- HEADER SECTION                                                            -->
+    <!-- ========================================================================== -->
+    <header>
+        <h1>⚡ TRIGGER PLANNER</h1>
+        <p class="tagline">Strategic Task Management & Event Automation System</p>
+        <div class="meta-info">
+            <span>📅 <strong>Date:</strong> <span id="currentDate"></span></span>
+            <span>🕐 <strong>Time:</strong> <span id="currentTime"></span></span>
+            <span>👤 <strong>User:</strong> <span id="currentUser"></span></span>
+            <span>✓ <strong>Status:</strong> <span id="statusIndicator">READY</span></span>
+        </div>
+    </header>
+
+    <!-- ========================================================================== -->
+    <!-- MAIN CONTENT AREA                                                         -->
+    <!-- ========================================================================== -->
+    <main>
+        <!-- ====================================================================== -->
+        <!-- LEFT COLUMN: CONTROL PANEL & TASK INPUT                              -->
+        <!-- ====================================================================== -->
+        <div>
+            <!-- CONTROL PANEL -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>🎯 CONTROL PANEL</h2>
+                    <button class="collapse-btn" id="controlPanelCollapseBtn" aria-label="Toggle Control Panel"></button>
+                </div>
+                <div class="panel-content" id="controlPanelContent">
+                    <!-- TASK INPUT SECTION -->
+                    <div class="form-group">
+                        <label for="taskInput">📝 Task / Strategy Note:</label>
+                        <textarea id="taskInput" placeholder="Enter your task or strategic note here... (real-time logging enabled)" aria-label="Task input"></textarea>
+                        <small style="color: #c9b81a; margin-top: 0.3rem; display: block;">💡 Tip: Every keystroke is logged in real-time via Input Trigger</small>
+                    </div>
+
+                    <!-- PRIORITY SELECTOR -->
+                    <div class="form-group">
+                        <label for="prioritySelect">🔥 Priority Level:</label>
+                        <select id="prioritySelect" aria-label="Priority selection">
+                            <option value="low">LOW</option>
+                            <option value="medium" selected>MEDIUM</option>
+                            <option value="high">HIGH</option>
+                            <option value="critical">CRITICAL</option>
+                        </select>
+                    </div>
+
+                    <!-- CATEGORY SELECTOR -->
+                    <div class="form-group">
+                        <label for="categorySelect">📂 Category:</label>
+                        <select id="categorySelect" aria-label="Category selection">
+                            <option value="strategy">STRATEGY</option>
+                            <option value="execution">EXECUTION</option>
+                            <option value="analysis">ANALYSIS</option>
+                            <option value="planning">PLANNING</option>
+                            <option value="follow-up">FOLLOW-UP</option>
+                        </select>
+                    </div>
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="btn-group">
+                        <button class="btn" id="addTaskBtn">➕ ADD TASK</button>
+                        <button class="btn btn-secondary" id="clearInputBtn">🗑️ CLEAR</button>
+                    </div>
+
+                    <!-- QUICK FILTERS -->
+                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid #5a5a5a;">
+                        <label style="color: #f5c518; font-weight: 600; display: block; margin-bottom: 0.8rem;">🔍 QUICK FILTERS:</label>
+                        <div class="btn-group">
+                            <button class="btn btn-secondary btn-small" id="filterAllBtn">ALL TASKS</button>
+                            <button class="btn btn-secondary btn-small" id="filterHighBtn">HIGH PRIORITY</button>
+                            <button class="btn btn-secondary btn-small" id="filterTodayBtn">TODAY</button>
+                        </div>
+                    </div>
+
+                    <!-- ANALYTICS SUMMARY -->
+                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid #5a5a5a;">
+                        <h3 style="color: #f5c518; margin-bottom: 1rem; font-size: 1rem;">📊 QUICK STATS:</h3>
+                        <div class="analytics-card">
+                            <h3>Total Tasks Created</h3>
+                            <div class="analytics-value" id="totalTasksValue">0</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>High Priority Tasks</h3>
+                            <div class="analytics-value" id="highPriorityValue">0</div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Last Activity</h3>
+                            <div class="analytics-description" id="lastActivityValue">No activity yet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRIGGER COUNTER DASHBOARD -->
+            <div class="panel" style="margin-top: 2rem;">
+                <div class="panel-header">
+                    <h2>⚙️ TRIGGER COUNTERS</h2>
+                    <button class="collapse-btn" id="triggerCollapseBtn" aria-label="Toggle Trigger Dashboard"></button>
+                </div>
+                <div class="panel-content" id="triggerContent">
+                    <div class="trigger-grid">
+                        <div class="trigger-item">
+                            <div class="trigger-label">🖱️ Button</div>
+                            <div class="trigger-count" id="counter-button">0</div>
+                        </div>
+                        <div class="trigger-item">
+                            <div class="trigger-label">⌨️ Input</div>
+                            <div class="trigger-count" id="counter-input">0</div>
+                        </div>
+                        <div class="trigger-item">
+                            <div class="trigger-label">⏱️ Timer</div>
+                            <div class="trigger-count" id="counter-timer">0</div>
+                        </div>
+                        <div class="trigger-item">
+                            <div class="trigger-label">📄 Page Load</div>
+                            <div class="trigger-count" id="counter-pageload">0</div>
+                        </div>
+                        <div class="trigger-item">
+                            <div class="trigger-label">🎯 Hover</div>
+                            <div class="trigger-count" id="counter-hover">0</div>
+                        </div>
+                        <div class="trigger-item">
+                            <div class="trigger-label">2️⃣ Double Click</div>
+                            <div class="trigger-count" id="counter-doubleclick">0</div>
+                        </div>
+                        <div class="trigger-item">
+                            <div class="trigger-label">🔑 Keyboard</div>
+                            <div class="trigger-count" id="counter-keyboard">0</div>
+                        </div>
+                        <div class="trigger-item">
+                            <div class="trigger-label">🌐 API</div>
+                            <div class="trigger-count" id="counter-api">0</div>
+                        </div>
+                        <div class="trigger-item">
+                            <div class="trigger-label">🤖 AI</div>
+                            <div class="trigger-count" id="counter-ai">0</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" id="resetCountersBtn" style="width: 100%; margin-top: 1rem;">🔄 RESET ALL COUNTERS</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- RIGHT COLUMN: LOGS, ANALYTICS & STRATEGY                             -->
+        <!-- ====================================================================== -->
+        <div>
+            <!-- SYSTEM LOG CONSOLE -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>📋 SYSTEM LOG</h2>
+                    <button class="collapse-btn" id="logCollapseBtn" aria-label="Toggle Log Console"></button>
+                </div>
+                <div class="panel-content" id="logContent">
+                    <div style="margin-bottom: 1rem;">
+                        <input type="text" id="logFilterInput" placeholder="🔍 Filter logs..." aria-label="Filter logs" style="width: 100%; padding: 0.5rem; background: #2b2b2b; border: 1px solid #f5c518; color: #fdf6e3; border-radius: 4px;">
+                    </div>
+                    <div class="console" id="logConsole" role="log" aria-label="System event log">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📭</div>
+                            <p>No events logged yet. System awaiting triggers...</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" id="clearLogsBtn" style="width: 100%; margin-top: 1rem;">🗑️ CLEAR LOGS</button>
+                </div>
+            </div>
+
+            <!-- REAL-TIME ANALYTICS -->
+            <div class="panel" style="margin-top: 2rem;">
+                <div class="panel-header">
+                    <h2>📈 REAL-TIME ANALYTICS</h2>
+                    <button class="collapse-btn" id="analyticsCollapseBtn" aria-label="Toggle Analytics Panel"></button>
+                </div>
+                <div class="panel-content" id="analyticsContent">
+                    <div class="analytics-card">
+                        <h3>Task Completion Rate</h3>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="analytics-value" id="completionRate">0%</div>
+                            <div style="flex-grow: 1; height: 20px; background: #2b2b2b; border-radius: 10px; overflow: hidden;">
+                                <div id="completionBar" style="height: 100%; background: linear-gradient(90deg, #f5c518, #ffc107); width: 0%; transition: width 0.5s ease;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Trigger Frequency Distribution</h3>
+                        <div id="triggerFrequencyChart" style="color: #c9b81a; font-size: 0.9rem; line-height: 2;">
+                            <div>Button Clicks: <span id="freq-button">0</span></div>
+                            <div>Input Events: <span id="freq-input">0</span></div>
+                            <div>Timer Ticks: <span id="freq-timer">0</span></div>
+                            <div>Hover Events: <span id="freq-hover">0</span></div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Priority Distribution</h3>
+                        <div id="priorityDistribution" style="color: #c9b81a; font-size: 0.9rem; line-height: 2;">
+                            <div>🔴 Critical: <span id="dist-critical">0</span></div>
+                            <div>🟠 High: <span id="dist-high">0</span></div>
+                            <div>🟡 Medium: <span id="dist-medium">0</span></div>
+                            <div>🟢 Low: <span id="dist-low">0</span></div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>System Health</h3>
+                        <div style="color: #c9b81a;">
+                            <div>Status: <span style="color: #00ff00;">✓ OPERATIONAL</span></div>
+                            <div>Uptime: <span id="systemUptime">0s</span></div>
+                            <div>Total Events: <span id="totalEvents">0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK STRATEGY PANEL -->
+            <div class="panel" style="margin-top: 2rem;">
+                <div class="panel-header">
+                    <h2>💡 STRATEGY RECOMMENDATIONS</h2>
+                    <button class="collapse-btn" id="strategyCollapseBtn" aria-label="Toggle Strategy Panel"></button>
+                </div>
+                <div class="panel-content" id="strategyContent">
+                    <div id="strategySuggestions">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">🎯</div>
+                            <p>Suggestions will appear as you add tasks...</p>
+                        </div>
+                    </div>
+                    <button class="btn" id="generateStrategiesBtn" style="width: 100%; margin-top: 1rem;">🤖 GENERATE AI SUGGESTIONS</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================================================== -->
+    <!-- FOOTER SECTION                                                            -->
+    <!-- ========================================================================== -->
+    <footer>
+        <div class="footer-info">
+            <span>🚀 <strong>Trigger Planner v2.0</strong> - INTJ Strategic Planning System</span>
+            <span>📦 <strong>Build:</strong> 2026-03</span>
+            <span>🔗 <a href="https://github.com/m4zenin-max/trigger-planner" target="_blank" rel="noopener noreferrer">GitHub Repository</a></span>
+        </div>
+        <p style="margin: 0;">Engineered for strategic thinkers. Minimalist design. Maximum efficiency.</p>
+    </footer>
+
+    <!-- ========================================================================== -->
+    <!-- JAVASCRIPT: CORE LOGIC & TRIGGER SYSTEM                                  -->
+    <!-- ========================================================================== -->
+    <script>
+        // ========================================================================
+        // GLOBAL STATE MANAGEMENT
+        // ========================================================================
+        const appState = {
+            tasks: [],
+            logs: [],
+            triggers: {
+                button: 0,
+                input: 0,
+                timer: 0,
+                pageload: 0,
+                hover: 0,
+                doubleclick: 0,
+                keyboard: 0,
+                api: 0,
+                ai: 0
+            },
+            startTime: Date.now(),
+            logFilter: '',
+            currentUser: 'm4zenin-max',
+            lastActivityTime: null
+        };
+
+        // ========================================================================
+        // UTILITY FUNCTIONS
+        // ========================================================================
+
+        /**
+         * Logs an event to the system log with timestamp and trigger type
+         * @param {string} triggerType - The type of trigger (button, input, timer, etc.)
+         * @param {string} message - The event message
+         * @param {string} details - Optional additional details
+         */
+        function logEvent(triggerType, message, details = '') {
+            const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+            const logEntry = {
+                id: appState.logs.length,
+                timestamp,
+                triggerType,
+                message,
+                details,
+                fullTimestamp: new Date().toISOString()
+            };
+
+            appState.logs.push(logEntry);
+            appState.lastActivityTime = new Date().toLocaleString();
+
+            // Keep only last 200 logs for performance
+            if (appState.logs.length > 200) {
+                appState.logs.shift();
+            }
+
+            renderLogs();
+            updateAnalytics();
+        }
+
+        /**
+         * Updates the counter for a specific trigger type
+         * @param {string} triggerType - The trigger type to increment
+         */
+        function updateCounter(triggerType) {
+            if (appState.triggers[triggerType] !== undefined) {
+                appState.triggers[triggerType]++;
+                const counterEl = document.getElementById(`counter-${triggerType}`);
+                if (counterEl) {
+                    counterEl.textContent = appState.triggers[triggerType];
+                    counterEl.classList.add('pulse');
+                    setTimeout(() => counterEl.classList.remove('pulse'), 1500);
+                }
+            }
+        }
+
+        /**
+         * Renders all logs to the console
+         */
+        function renderLogs() {
+            const console = document.getElementById('logConsole');
+            const filterText = appState.logFilter.toLowerCase();
+
+            const filteredLogs = appState.logs.filter(log =>
+                log.message.toLowerCase().includes(filterText) ||
+                log.triggerType.toLowerCase().includes(filterText) ||
+                log.details.toLowerCase().includes(filterText)
+            );
+
+            if (filteredLogs.length === 0) {
+                console.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><p>No logs match your filter.</p></div>';
+                return;
+            }
+
+            console.innerHTML = filteredLogs.map(log => `
+                <div class="log-entry">
+                    <span class="log-timestamp">${log.timestamp}</span>
+                    <span class="log-trigger">${log.triggerType.toUpperCase()}</span>
+                    <span class="log-message">${log.message}${log.details ? ' - ' + log.details : ''}</span>
+                </div>
+            `).join('');
+
+            console.scrollTop = console.scrollHeight;
+        }
+
+        /**
+         * Clears all logs
+         */
+        function clearLogs() {
+            appState.logs = [];
+            renderLogs();
+            logEvent('button', 'System logs cleared', 'User action');
+        }
+
+        /**
+         * Saves application state to localStorage
+         */
+        function saveToLocalStorage() {
+            const dataToSave = {
+                tasks: appState.tasks,
+                triggers: appState.triggers,
+                lastActivityTime: appState.lastActivityTime
+            };
+            try {
+                localStorage.setItem('triggerPlannerData', JSON.stringify(dataToSave));
+            } catch (e) {
+                logEvent('api', 'localStorage save error', e.message);
+            }
+        }
+
+        /**
+         * Loads application state from localStorage
+         */
+        function loadFromLocalStorage() {
+            try {
+                const saved = localStorage.getItem('triggerPlannerData');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    appState.tasks = data.tasks || [];
+                    appState.triggers = { ...appState.triggers, ...data.triggers };
+                    appState.lastActivityTime = data.lastActivityTime;
+                    updateCountersDisplay();
+                }
+            } catch (e) {
+                logEvent('api', 'localStorage load error', e.message);
+            }
+        }
+
+        /**
+         * Updates all counter displays
+         */
+        function updateCountersDisplay() {
+            Object.keys(appState.triggers).forEach(key => {
+                const el = document.getElementById(`counter-${key}`);
+                if (el) {
+                    el.textContent = appState.triggers[key];
+                }
+            });
+        }
+
+        /**
+         * Renders the task list and priority highlights
+         */
+        function renderTaskList() {
+            const taskEl = document.getElementById('taskListContainer');
+            if (!taskEl) return;
+
+            if (appState.tasks.length === 0) {
+                taskEl.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><p>No tasks created yet. Add one to get started!</p></div>';
+                return;
+            }
+
+            taskEl.innerHTML = appState.tasks.map((task, idx) => `
+                <div class="task-item" ondblclick="highlightTask(${idx})">
+                    <div class="task-header">
+                        <div class="task-title">${task.title || 'Untitled Task'}</div>
+                        <span class="task-priority">${task.priority.toUpperCase()}</span>
+                    </div>
+                    <div class="task-description">${task.description || 'No description'}</div>
+                    <div class="task-meta">
+                        <span>📂 ${task.category}</span>
+                        <span>⏰ ${task.timestamp}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Highlights a task and logs double-click trigger
+         */
+        function highlightTask(idx) {
+            triggerDoubleClick(idx);
+        }
+
+        /**
+         * Generates real-time analytics
+         */
+        function generateAnalytics() {
+            const totalTasks = appState.tasks.length;
+            const highPriorityTasks = appState.tasks.filter(t => t.priority === 'high' || t.priority === 'critical').length;
+            const criticalTasks = appState.tasks.filter(t => t.priority === 'critical').length;
+            const highTasks = appState.tasks.filter(t => t.priority === 'high').length;
+            const mediumTasks = appState.tasks.filter(t => t.priority === 'medium').length;
+            const lowTasks = appState.tasks.filter(t => t.priority === 'low').length;
+
+            // Update quick stats
+            document.getElementById('totalTasksValue').textContent = totalTasks;
+            document.getElementById('highPriorityValue').textContent = highPriorityTasks;
+            document.getElementById('lastActivityValue').textContent = appState.lastActivityTime || 'No activity yet';
+
+            // Update completion rate (placeholder: based on log entries)
+            const completionRate = appState.logs.length > 0 ? Math.min(100, (appState.logs.length / 50) * 100) : 0;
+            document.getElementById('completionRate').textContent = Math.round(completionRate) + '%';
+            document.getElementById('completionBar').style.width = completionRate + '%';
+
+            // Update trigger frequency
+            document.getElementById('freq-button').textContent = appState.triggers.button;
+            document.getElementById('freq-input').textContent = appState.triggers.input;
+            document.getElementById('freq-timer').textContent = appState.triggers.timer;
+            document.getElementById('freq-hover').textContent = appState.triggers.hover;
+
+            // Update priority distribution
+            document.getElementById('dist-critical').textContent = criticalTasks;
+            document.getElementById('dist-high').textContent = highTasks;
+            document.getElementById('dist-medium').textContent = mediumTasks;
+            document.getElementById('dist-low').textContent = lowTasks;
+
+            // Update system stats
+            const uptime = Math.floor((Date.now() - appState.startTime) / 1000);
+            const minutes = Math.floor(uptime / 60);
+            const seconds = uptime % 60;
+            document.getElementById('systemUptime').textContent = `${minutes}m ${seconds}s`;
+            document.getElementById('totalEvents').textContent = appState.logs.length;
+        }
+
+        /**
+         * Updates analytics (called after state changes)
+         */
+        function updateAnalytics() {
+            generateAnalytics();
+        }
+
+        /**
+         * Auto-save functionality
+         */
+        function autoSave() {
+            saveToLocalStorage();
+        }
+
+        // ========================================================================
+        // TRIGGER FUNCTIONS
+        // ========================================================================
+
+        /**
+         * TRIGGER: Button Click
+         */
+        function triggerButton(action = 'generic') {
+            updateCounter('button');
+            logEvent('button', `Button action triggered: ${action}`, 'User clicked a control button');
+        }
+
+        /**
+         * TRIGGER: Input Event (real-time)
+         */
+        function triggerInput(inputText) {
+            updateCounter('input');
+            const preview = inputText.substring(0, 50) + (inputText.length > 50 ? '...' : '');
+            logEvent('input', `Input detected: "${preview}"`, `Length: ${inputText.length} characters`);
+        }
+
+        /**
+         * TRIGGER: Timer Event (5-second interval)
+         */
+        function triggerTimer() {
+            updateCounter('timer');
+            const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+            logEvent('timer', 'Automated timer trigger', `Periodic check at ${timestamp}`);
+        }
+
+        /**
+         * TRIGGER: Page Load
+         */
+        function triggerPageLoad() {
+            updateCounter('pageload');
+            logEvent('pageload', 'Application initialized', 'Page load trigger executed');
+            logEvent('pageload', `User: ${appState.currentUser}`, 'System startup');
+        }
+
+        /**
+         * TRIGGER: Hover Event
+         */
+        function triggerHover(element) {
+            updateCounter('hover');
+            const elementText = element.textContent || element.innerText || 'unknown element';
+            logEvent('hover', `Hover detected on: ${elementText.substring(0, 30)}`, 'Mouse over event');
+        }
+
+        /**
+         * TRIGGER: Double Click
+         */
+        function triggerDoubleClick(taskId = null) {
+            updateCounter('doubleclick');
+            const message = taskId !== null ? `Task ${taskId} selected` : 'Double click action confirmed';
+            logEvent('doubleclick', message, 'Confirmation action triggered');
+        }
+
+        /**
+         * TRIGGER: Keyboard Shortcut
+         */
+        function triggerKeyShortcut(keyCombination) {
+            updateCounter('keyboard');
+            logEvent('keyboard', `Keyboard shortcut: ${keyCombination}`, 'Hotkey command executed');
+        }
+
+        /**
+         * TRIGGER: API/Webhook (Placeholder for future integration)
+         */
+        function triggerAPI(endpoint = 'unknown') {
+            updateCounter('api');
+            logEvent('api', `API call initiated: ${endpoint}`, 'Webhook/API trigger (future integration)');
+        }
+
+        /**
+         * TRIGGER: AI Suggestions
+         */
+        function triggerAISuggestions() {
+            updateCounter('ai');
+            logEvent('ai', 'AI analysis triggered', 'Analyzing task patterns for suggestions');
+            generateAISuggestions();
+        }
+
+        /**
+         * Generates AI-powered strategic suggestions
+         */
+        function generateAISuggestions() {
+            const suggestions = [];
+
+            if (appState.tasks.length === 0) {
+                suggestions.push({
+                    icon: '📝',
+                    title: 'START WITH CLARITY',
+                    text: 'Define your first strategic objective. Add a critical task to begin.'
+                });
+            }
+
+            const criticalCount = appState.tasks.filter(t => t.priority === 'critical').length;
+            if (criticalCount > 3) {
+                suggestions.push({
+                    icon: '🎯',
+                    title: 'PRIORITIZE RUTHLESSLY',
+                    text: `You have ${criticalCount} critical tasks. Focus on the top 3 and defer the rest.`
+                });
+            }
+
+            const totalTasks = appState.tasks.length;
+            if (totalTasks > 0) {
+                const avgPriority = appState.tasks.filter(t => t.priority === 'critical').length / totalTasks;
+                if (avgPriority < 0.2) {
+                    suggestions.push({
+                        icon: '⚠️',
+                        title: 'ELEVATE URGENCY',
+                        text: 'Most tasks are low priority. Identify and escalate truly critical items.'
+                    });
+                }
+            }
+
+            const triggerActivity = Object.values(appState.triggers).reduce((a, b) => a + b, 0);
+            if (triggerActivity > 50) {
+                suggestions.push({
+                    icon: '⚡',
+                    title: 'SYSTEM ACTIVE',
+                    text: `High trigger activity detected (${triggerActivity} events). Maintain momentum.`
+                });
+            }
+
+            if (appState.logs.length === 0) {
+                suggestions.push({
+                    icon: '📊',
+                    title: 'GENERATE ACTIVITY',
+                    text: 'Interact with the system to generate logs and insights.'
+                });
+            }
+
+            if (suggestions.length === 0) {
+                suggestions.push({
+                    icon: '✓',
+                    title: 'MAINTAIN COURSE',
+                    text: 'Current task distribution looks balanced. Continue execution.'
+                });
+            }
+
+            renderStrategySuggestions(suggestions);
+        }
+
+        /**
+         * Renders strategy suggestions
+         */
+        function renderStrategySuggestions(suggestions) {
+            const container = document.getElementById('strategySuggestions');
+            container.innerHTML = suggestions.map(sugg => `
+                <div class="strategy-suggestion">
+                    <div class="strategy-icon">${sugg.icon} ${sugg.title}</div>
+                    <div class="strategy-text">${sugg.text}</div>
+                </div>
+            `).join('');
+        }
+
+        // ========================================================================
+        // EVENT LISTENERS & INITIALIZATION
+        // ========================================================================
+
+        /**
+         * Initialize the application
+         */
+        function init() {
+            // Load saved data
+            loadFromLocalStorage();
+
+            // Set current date and time
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+
+            // Set current user
+            document.getElementById('currentUser').textContent = appState.currentUser;
+
+            // Timer trigger (every 5 seconds)
+            setInterval(triggerTimer, 5000);
+
+            // System uptime tracker (every second)
+            setInterval(updateAnalytics, 1000);
+
+            // Setup event listeners
+            setupEventListeners();
+
+            // Initial page load trigger
+            triggerPageLoad();
+
+            // Generate initial suggestions
+            generateAISuggestions();
+
+            // Auto-save every 30 seconds
+            setInterval(autoSave, 30000);
+        }
+
+        /**
+         * Updates the date and time display
+         */
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', {
+                weekday: 'short',
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString('en-US', { hour12: false });
+        }
+
+        /**
+         * Sets up all event listeners
+         */
+        function setupEventListeners() {
+            // Task input - real-time trigger
+            const taskInput = document.getElementById('taskInput');
+            taskInput.addEventListener('input', (e) => {
+                triggerInput(e.target.value);
+            });
+
+            // Add task button
+            document.getElementById('addTaskBtn').addEventListener('click', () => {
+                const taskInput = document.getElementById('taskInput');
+                const priority = document.getElementById('prioritySelect').value;
+                const category = document.getElementById('categorySelect').value;
+
+                if (taskInput.value.trim()) {
+                    const task = {
+                        title: taskInput.value.substring(0, 50),
+                        description: taskInput.value,
+                        priority,
+                        category,
+                        timestamp: new Date().toLocaleTimeString('en-US', { hour12: false }),
+                        created: new Date().toISOString()
+                    };
+
+                    appState.tasks.push(task);
+                    triggerButton('add-task');
+                    logEvent('button', `Task added: "${task.title}"`, `Priority: ${priority} | Category: ${category}`);
+
+                    taskInput.value = '';
+                    generateAISuggestions();
+                    autoSave();
+                } else {
+                    logEvent('button', 'Add task attempted with empty input', 'Invalid action');
+                }
+            });
+
+            // Clear input button
+            document.getElementById('clearInputBtn').addEventListener('click', () => {
+                document.getElementById('taskInput').value = '';
+                triggerButton('clear-input');
+            });
+
+            // Clear logs button
+            document.getElementById('clearLogsBtn').addEventListener('click', clearLogs);
+
+            // Reset counters button
+            document.getElementById('resetCountersBtn').addEventListener('click', () => {
+                Object.keys(appState.triggers).forEach(key => {
+                    appState.triggers[key] = 0;
+                });
+                updateCountersDisplay();
+                triggerButton('reset-counters');
+                logEvent('button', 'All trigger counters reset', 'System reset action');
+            });
+
+            // Log filter
+            document.getElementById('logFilterInput').addEventListener('input', (e) => {
+                appState.logFilter = e.target.value;
+                renderLogs();
+            });
+
+            // Generate strategies button
+            document.getElementById('generateStrategiesBtn').addEventListener('click', () => {
+                triggerAISuggestions();
+            });
+
+            // Quick filter buttons
+            document.getElementById('filterAllBtn').addEventListener('click', () => {
+                triggerButton('filter-all');
+            });
+
+            document.getElementById('filterHighBtn').addEventListener('click', () => {
+                triggerButton('filter-high-priority');
+                appState.logFilter = 'high';
+                renderLogs();
+            });
+
+            document.getElementById('filterTodayBtn').addEventListener('click', () => {
+                triggerButton('filter-today');
+            });
+
+            // Collapse/expand buttons
+            setupCollapseButtons();
+
+            // Keyboard shortcuts
+            setupKeyboardShortcuts();
+
+            // Hover triggers on interactive elements
+            setupHoverTriggers();
+
+            // Double click triggers
+            setupDoubleClickTriggers();
+        }
+
+        /**
+         * Sets up collapse/expand functionality
+         */
+        function setupCollapseButtons() {
+            const collapseButtons = [
+                { btn: 'controlPanelCollapseBtn', content: 'controlPanelContent' },
+                { btn: 'triggerCollapseBtn', content: 'triggerContent' },
+                { btn: 'logCollapseBtn', content: 'logContent' },
+                { btn: 'analyticsCollapseBtn', content: 'analyticsContent' },
+                { btn: 'strategyCollapseBtn', content: 'strategyContent' }
+            ];
+
+            collapseButtons.forEach(({ btn, content }) => {
+                const btnEl = document.getElementById(btn);
+                const contentEl = document.getElementById(content);
+                if (btnEl && contentEl) {
+                    btnEl.addEventListener('click', () => {
+                        contentEl.classList.toggle('hidden');
+                        btnEl.classList.toggle('collapsed');
+                    });
+                }
+            });
+        }
+
+        /**
+         * Sets up keyboard shortcuts
+         */
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                // Ctrl/Cmd + Enter: Add task
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    document.getElementById('addTaskBtn').click();
+                    triggerKeyShortcut('Ctrl+Enter (Add Task)');
+                }
+
+                // Ctrl/Cmd + L: Focus task input
+                if ((e.ctrlKey || e.metaKey) && e.key === 'l') {
+                    e.preventDefault();
+                    document.getElementById('taskInput').focus();
+                    triggerKeyShortcut('Ctrl+L (Focus Input)');
+                }
+
+                // Ctrl/Cmd + K: Clear logs
+                if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                    e.preventDefault();
+                    clearLogs();
+                    triggerKeyShortcut('Ctrl+K (Clear Logs)');
+                }
+
+                // Ctrl/Cmd + Shift + A: Generate AI suggestions
+                if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'A') {
+                    e.preventDefault();
+                    triggerAISuggestions();
+                    triggerKeyShortcut('Ctrl+Shift+A (AI Suggestions)');
+                }
+
+                // Alt + R: Reset counters
+                if (e.altKey && e.key === 'r') {
+                    e.preventDefault();
+                    document.getElementById('resetCountersBtn').click();
+                    triggerKeyShortcut('Alt+R (Reset Counters)');
+                }
+            });
+        }
+
+        /**
+         * Sets up hover triggers on interactive elements
+         */
+        function setupHoverTriggers() {
+            const hoverElements = document.querySelectorAll('.btn, .panel-header, .trigger-item, .analytics-card');
+            hoverElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    triggerHover(el);
+                });
+            });
+        }
+
+        /**
+         * Sets up double-click triggers
+         */
+        function setupDoubleClickTriggers() {
+            const doubleClickElements = document.querySelectorAll('.btn');
+            doubleClickElements.forEach(el => {
+                el.addEventListener('dblclick', () => {
+                    triggerDoubleClick();
+                });
+            });
+        }
+
+        // ========================================================================
+        // APPLICATION START
+        // ========================================================================
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
